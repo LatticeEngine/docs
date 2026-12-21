@@ -1,7 +1,7 @@
 # ADR-0005 — Namespace and file naming convention
 
 - **Date:** 2026-11-11
-- **Status:** Accepted
+- **Status:** Accepted (file locations superseded by [ADR-0014](0014-engine-modules.md))
 
 ## Context
 
