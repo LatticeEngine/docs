@@ -90,3 +90,26 @@ This status will move to "Accepted" once these points are settled.
   (source: "GitHub Actions").
 - The code must be commented in Doxygen style for the API docs to be useful
   (comment style to be settled in a future ADR).
+
+## Amendment — 2026-12-18: the site's theme
+
+The site has its own look: a dark "sakura night" theme (deep plum background, cherry-blossom pink
+accents, a few petals in the header), in `engine/doxygen/lattice.css`.
+
+- **How it is plugged in**: `HTML_EXTRA_STYLESHEET`, loaded after Doxygen's own CSS. The theme
+  mostly overrides **Doxygen's CSS variables** (`--page-background-color`, `--memdef-...`), plus a
+  few rules for what variables do not reach: member cards, header, headings.
+- **`HTML_COLORSTYLE = AUTO_DARK`**: only the `AUTO_*` styles read their colours from variables;
+  `LIGHT` and `DARK` write them in the rules, where the theme cannot change them. The theme sets
+  the variables with `html:not(.lattice-light)`, which weighs as much as Doxygen's dark-preference
+  rule and comes later: the site is dark whatever the reader's system prefers.
+- **Diagrams**: Graphviz draws black on white, inside iframes that CSS cannot style. They are
+  generated in SVG with a transparent background (`DOT_IMAGE_FORMAT`, `DOT_TRANSPARENT`), then
+  inverted by a CSS filter and blended into the page.
+- **No web font**: system fonts (Segoe UI, Cascadia Code), so the site works offline.
+- **Doxygen versions**: the theme is written against Doxygen 1.16 (local). The GitHub Action
+  installs Ubuntu's Doxygen, older (1.9.x): the variables exist since 1.9.5, but the published
+  site should be checked after the first deployment.
+
+Alternative considered: **doxygen-awesome-css**, a ready-made theme. Rejected for now: writing our
+own is in the spirit of the project, and the theme is small since it relies on the variables.
