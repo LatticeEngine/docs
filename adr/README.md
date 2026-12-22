@@ -30,3 +30,4 @@ a short document explaining **the context**, **the decision** and **its conseque
 | [0014](0014-engine-modules.md) | Split the engine into modules | Accepted |
 | [0015](0015-doxygen-comment-style.md) | Comment the public API in Doxygen style | Accepted |
 | [0016](0016-render-hardware-interface.md) | An explicit Render Hardware Interface, D3D12 first | Accepted |
+| [0017](0017-shaders.md) | HLSL shaders, compiled with DXC at build time | Accepted |
