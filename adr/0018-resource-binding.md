@@ -2,7 +2,8 @@
 
 - **Date:** 2026-12-22
 - **Status:** Accepted (root signatures of section 3 and shader container of section 4 superseded in
-  part by [ADR-0020](0020-textures.md))
+  part by [ADR-0020](0020-textures.md); persistent constant buffers of section 2 and the container's
+  version by [ADR-0021](0021-renderer-and-lighting.md))
 
 ## Context
 

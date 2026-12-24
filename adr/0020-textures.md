@@ -1,7 +1,8 @@
 # ADR-0020 — Textures: copies to video memory, separate samplers, linear colours, images and mipmaps
 
 - **Date:** 2026-12-24
-- **Status:** Accepted
+- **Status:** Accepted (formats of `readTexture`, section 5, extended by
+  [ADR-0021](0021-renderer-and-lighting.md))
 
 ## Context
 
