@@ -1,7 +1,7 @@
 # ADR-0019 — 3D geometry: index buffers, a depth buffer with reversed-Z, back-face culling
 
 - **Date:** 2026-12-24
-- **Status:** Accepted
+- **Status:** Accepted (the upload heap of section 1 superseded by [ADR-0020](0020-textures.md))
 
 ## Context
 

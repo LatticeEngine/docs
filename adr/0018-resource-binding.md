@@ -1,7 +1,8 @@
 # ADR-0018 — Resource binding: fixed slots, constants from a linear allocator, reflected root signatures
 
 - **Date:** 2026-12-22
-- **Status:** Accepted
+- **Status:** Accepted (root signatures of section 3 and shader container of section 4 superseded in
+  part by [ADR-0020](0020-textures.md))
 
 ## Context
 
