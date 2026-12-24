@@ -31,6 +31,7 @@ a short document explaining **the context**, **the decision** and **its conseque
 | [0015](0015-doxygen-comment-style.md) | Comment the public API in Doxygen style | Accepted |
 | [0016](0016-render-hardware-interface.md) | An explicit Render Hardware Interface, D3D12 first | Accepted |
 | [0017](0017-shaders.md) | HLSL shaders, compiled with DXC at build time | Accepted (sections 4 to 6 partly superseded by 0018) |
-| [0018](0018-resource-binding.md) | Resource binding: fixed slots, linear constant allocator, reflected root signatures | Accepted (sections 3 and 4 partly superseded by 0020) |
+| [0018](0018-resource-binding.md) | Resource binding: fixed slots, linear constant allocator, reflected root signatures | Accepted (sections 3 and 4 partly superseded by 0020, sections 2 and 4 by 0021) |
 | [0019](0019-depth-and-indexed-geometry.md) | 3D geometry: index buffers, depth buffer with reversed-Z, back-face culling | Accepted (upload heap of section 1 superseded by 0020) |
-| [0020](0020-textures.md) | Textures: copies to video memory, separate samplers, linear colours, images and mipmaps | Accepted |
+| [0020](0020-textures.md) | Textures: copies to video memory, separate samplers, linear colours, images and mipmaps | Accepted (section 5 extended by 0021) |
+| [0021](0021-renderer-and-lighting.md) | A Renderer module: scene components, surface shaders, physically based lighting | Accepted |
