@@ -1,7 +1,7 @@
 # ADR-0007 — Math conventions
 
 - **Date:** 2026-11-11
-- **Status:** Accepted — section 8 superseded by [ADR-0009](0009-ogre-style-vector-types.md)
+- **Status:** Accepted — section 8 superseded by [ADR-0009](0009-ogre-style-vector-types.md); near and far depths of section 5 superseded by [ADR-0019](0019-depth-and-indexed-geometry.md)
 
 ## Context
 
