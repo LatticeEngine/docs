@@ -1,7 +1,7 @@
 # ADR-0008 — Matrix and quaternion types
 
 - **Date:** 2026-12-13
-- **Status:** Accepted
+- **Status:** Accepted — depths of `perspective` and `orthographic` superseded by [ADR-0019](0019-depth-and-indexed-geometry.md)
 
 ## Context
 

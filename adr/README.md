@@ -20,10 +20,10 @@ a short document explaining **the context**, **the decision** and **its conseque
 | [0004](0004-logging-system.md) | In-house logging system | Accepted |
 | [0005](0005-namespace-and-file-naming.md) | Namespace and file naming convention | Accepted (file locations superseded by 0014) |
 | [0006](0006-generated-documentation.md) | Generated documentation with Doxygen and clang-uml | Proposed |
-| [0007](0007-math-conventions.md) | Math conventions | Accepted (section 8 superseded by 0009) |
-| [0008](0008-matrix-and-quaternion-types.md) | Matrix and quaternion types | Accepted |
+| [0007](0007-math-conventions.md) | Math conventions | Accepted (section 8 superseded by 0009, depth range of section 5 by 0019) |
+| [0008](0008-matrix-and-quaternion-types.md) | Matrix and quaternion types | Accepted (projection depths superseded by 0019) |
 | [0009](0009-ogre-style-vector-types.md) | OGRE-style vector types | Accepted |
-| [0010](0010-geometric-primitives.md) | Geometric primitives | Accepted |
+| [0010](0010-geometric-primitives.md) | Geometric primitives | Accepted (frustum near plane superseded by 0019) |
 | [0011](0011-dynamic-bvh.md) | Dynamic bounding volume hierarchy | Accepted |
 | [0012](0012-scene-graph.md) | Scene graph: a tree of nodes with components | Accepted |
 | [0013](0013-platform-and-main-loop.md) | Platform layer, window, input and main loop | Accepted (section 1 superseded by 0014) |
@@ -32,3 +32,4 @@ a short document explaining **the context**, **the decision** and **its conseque
 | [0016](0016-render-hardware-interface.md) | An explicit Render Hardware Interface, D3D12 first | Accepted |
 | [0017](0017-shaders.md) | HLSL shaders, compiled with DXC at build time | Accepted (sections 4 to 6 partly superseded by 0018) |
 | [0018](0018-resource-binding.md) | Resource binding: fixed slots, linear constant allocator, reflected root signatures | Accepted |
+| [0019](0019-depth-and-indexed-geometry.md) | 3D geometry: index buffers, depth buffer with reversed-Z, back-face culling | Accepted |

@@ -1,7 +1,7 @@
 # ADR-0010 — Geometric primitives
 
 - **Date:** 2026-12-13
-- **Status:** Accepted
+- **Status:** Accepted — near plane row of a frustum superseded by [ADR-0019](0019-depth-and-indexed-geometry.md)
 
 ## Context
 
