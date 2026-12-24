@@ -196,9 +196,14 @@ The model is the usual one for metallic/roughness, also used by the glTF format:
 - the roughness is squared before use, so that it feels regular to set, and has a minimum that keeps
   reflections from becoming infinitely small.
 
+One difference with the sample code of glTF: the diffuse part is multiplied by `1 - F` twice, once for
+the light that enters the surface and once for the light that leaves it. With the glTF formula, a
+non-metal seen at a grazing angle gives back up to 1.3 times the light it receives.
+
 **Normal maps** need no tangent in the vertices: the pixel shader finds the direction of the texture on
 the surface from the derivatives of the position and of the coordinates. The function is given to
-surfaces as `normalFromMap`.
+surfaces as `normalFromMap`. The green of a normal map goes up, as in glTF, Blender and Unity; the green
+of a map made for Unreal or DirectX must be inverted.
 
 ### 9. HDR, exposure and tone mapping
 
