@@ -36,3 +36,4 @@ a short document explaining **the context**, **the decision** and **its conseque
 | [0020](0020-textures.md) | Textures: copies to video memory, separate samplers, linear colours, images and mipmaps | Accepted (section 5 extended by 0021) |
 | [0021](0021-renderer-and-lighting.md) | A Renderer module: scene components, surface shaders, physically based lighting | Accepted (sections 6 and 9 partly superseded by 0022) |
 | [0022](0022-compute.md) | Compute shaders, storage resources, indirect draws, a compute queue and automatic exposure | Accepted |
+| [0023](0023-temporal-anti-aliasing.md) | Temporal anti-aliasing and upscaling, with a depth and motion pass | Accepted |
