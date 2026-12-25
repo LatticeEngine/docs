@@ -66,6 +66,8 @@ How the reference engines do it:
   copied at once, as for `setConstants`.
 - The CPU reads it with **`CommandList::readBuffer(buffer, offset, size)`**, then `Device::takeReadback`, as for a
   texture: it never blocks, and the bytes come a few frames later.
+- `updateBuffer` wants the buffer in the `Common` state and leaves it there, so several updates can follow each
+  other. `readBuffer` wants it in `CopySource`, or not used yet in the list.
 - **Layout rule**: D3D12 packs the members of a struct without gaps. Vulkan and OpenGL align them
   (`std430`): a `float2` on 8 bytes, a `float3` or a `float4` on 16, a struct on its most demanding member, and
   its size is a multiple of that. A struct is therefore accepted only if both give the same bytes: each member
