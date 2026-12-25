@@ -127,6 +127,10 @@ storage texture), with the stride of the buffers. The `u` slots and the buffers 
 
 - `VertexAttribute` gets a setting **`perInstance`**. A storage buffer can be used as an instance buffer: a
   compute shader can then write the list of objects to draw.
+- `PipelineDesc` gets an **`instanceStride`**, the size of one instance: Vulkan needs it in the pipeline.
+- An instance buffer written by a compute shader is read in the `ShaderRead` state.
+- `count` is optional: without it, `maxDraws` draws are made. The CPU cannot check numbers that only the GPU knows;
+  it checks that the buffers are set and large enough.
 - `DrawIndexedArguments` and `DispatchArguments` are the structs to write in the buffers. They have the same
   bytes in D3D12, Vulkan and OpenGL.
 - The number of an object reaches the shader **through the instance buffer**, from `firstInstance`. It does not
@@ -146,7 +150,11 @@ device.submit(*finalList, { computed });
 - `submit` returns a **`SyncPoint`**, and accepts those to wait for. **The GPU waits, not the CPU.** Without one,
   nothing orders two lists of different queues.
 - A texture goes from one queue to the other in the **`Common`** state, or in `ShaderRead` if both only read
-  it. A compute list cannot use the `RenderTarget`, `DepthWrite` nor `Present` states.
+  it. In a compute list, a texture cannot leave the `ShaderRead` state the graphics queue gave it, not even the
+  one it is created in: D3D12 counts the pixel shaders in it, which this queue does not know. A graphics list puts
+  it in `Common` first. A buffer needs nothing: it is back in `Common` at the end of each list.
+- The copies of `createBuffer` and `createTexture` run on the graphics queue. A compute list waits for them by itself.
+- A compute list cannot use the `RenderTarget`, `DepthWrite` nor `Present` states.
 - A frame ends when **both** queues are done with it: `beginFrame`, `waitIdle` and the deferred destruction wait
   for the two fences.
 
@@ -179,6 +187,12 @@ existing scenes.
    exposure moves slowly.
 3. The CPU leaves out the darkest 10 % and the brightest 10 %, takes the average, and moves the exposure
    towards it. The first measure is applied at once.
+
+- The steps of the histogram are those of the **scene**, from -8 to 24 EV, a quarter of an EV each, and not those
+  of the image: a measure stays right when the exposure has changed since. A pixel of `L` cd/m² is at
+  `log2(L * 100 / 12.5)` EV, as on a light meter.
+- After `resetExposure()`, or another camera, the measures still on their way are ignored: they show the old view.
+- `Renderer::render` takes the time since the last frame, `deltaTime`, for the speed.
 
 The exposure must be known by the CPU anyway: it multiplies the lights before they are sent (ADR-0021,
 section 9). Keeping the calculation there also makes it easy to test.
