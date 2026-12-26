@@ -38,3 +38,4 @@ a short document explaining **the context**, **the decision** and **its conseque
 | [0022](0022-compute.md) | Compute shaders, storage resources, indirect draws, a compute queue and automatic exposure | Accepted |
 | [0023](0023-temporal-anti-aliasing.md) | Temporal anti-aliasing and upscaling, with a depth and motion pass | Accepted |
 | [0024](0024-virtual-shadow-maps.md) | Virtual shadow maps, drawn by the GPU | Accepted |
+| [0025](0025-sky-and-reflections.md) | A computed sky, reflected by the objects, and screen reflections | Accepted |
