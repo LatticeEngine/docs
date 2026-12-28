@@ -1,7 +1,8 @@
 # ADR-0016 — An explicit Render Hardware Interface, D3D12 first
 
 - **Date:** 2026-12-18
-- **Status:** Accepted
+- **Status:** Accepted (`present`, section 6, superseded in part by
+  [ADR-0027](0027-neutral-rhi-and-vulkan.md))
 
 ## Context
 

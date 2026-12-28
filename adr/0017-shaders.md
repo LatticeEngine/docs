@@ -1,7 +1,8 @@
 # ADR-0017 — HLSL shaders, compiled with DXC at build time
 
 - **Date:** 2026-12-22
-- **Status:** Accepted
+- **Status:** Accepted (the single DXC of section 2 superseded in part by
+  [ADR-0027](0027-neutral-rhi-and-vulkan.md))
 
 ## Context
 

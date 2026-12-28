@@ -1,7 +1,8 @@
 # ADR-0022 — Compute shaders, storage resources, indirect draws and automatic exposure
 
 - **Date:** 2026-12-25
-- **Status:** Accepted
+- **Status:** Accepted (states of the buffers, section 5, and passage between queues, section 7, superseded in part by
+  [ADR-0027](0027-neutral-rhi-and-vulkan.md))
 
 ## Context
 
