@@ -77,8 +77,8 @@ executable. The options apply to all the files of the call.
 - **One source file gives one `.motif`**, with its images inside: CMake must know the outputs before it reads the model.
 - The tool also writes the list of the files it read (`.bin`, `.mtl`, images): changing one of them converts the model again.
 - Two files with the same name in one program are an error.
-- **What stops the build**: a damaged file, a missing image, a glTF extension the file declares as required and the tool does not
-  know. The message names the file and the object.
+- **What stops the build**: a damaged file, a missing image or `.mtl`, a glTF extension the file declares as required and the tool does
+  not know. The message names the file and the object.
 - **What gives a warning**: anything ignored (section 9).
 
 ### 3. Reading the three formats
@@ -105,7 +105,17 @@ Each reader fills the same structure in memory. Everything after it is written o
 The engine is left-handed ([ADR-0007](0007-math-conventions.md)), so everything is **mirrored along x**: positions, normals,
 tangents, rotations, and the order of the vertices of each triangle. The sign of the tangent (section 4) changes too.
 
-- Older materials have a shininess instead of a roughness: `roughness = sqrt(2 / (shininess + 2))`, and no metal.
+- The axes of an FBX file are converted in the vertices and in every transform, not by turning its first node: the same model gives
+  the same nodes whatever its axes.
+- Older materials have a shininess instead of a roughness: `roughness = sqrt(2 / (shininess + 2))`, and no metal. Blender writes both
+  in these older values, in a way of its own that ufbx reads back; the newer `Pr` and `Pm` lines of a `.mtl` are used if they are there.
+- In an FBX file an image replaces the value of the same name, as Unity does; in a `.mtl` it is multiplied by it.
+- Roughness, metal and holes are in separate images there: the tool packs them. An image of holes makes the material masked, and
+  two-sided since neither format says it. Without such an image, a transparent material is solid, with a warning.
+- Programs write a normal map where a `.mtl` expects heights: an image in greys is heights, ignored with a warning.
+- **An image is looked for** where the file says, relative to the model, then beside the model. A path of the artist's computer is
+  never followed: the build would work on that computer only.
+- Hidden objects of an FBX file, and its levels of detail below the first, are left out with a warning.
 - A transform that a position, a rotation and a scale cannot hold (a skew) is applied to the vertices of a copy of the mesh.
 - Identical vertices are merged. Triangles without area are removed.
 
@@ -160,13 +170,15 @@ It goes from 32 to **48 bytes**, and the blocks of ADR-0024 keep the same number
 | `twoSided` | false | triangles are drawn from both sides; the normal is turned towards the camera |
 
 - `Surface` gets **`alpha`**, 1 by default. Any surface can be masked, not only `Standard`.
-- **`lattice_add_surfaces` compiles a second pixel shader per surface**, `<Name>.surface.mask.ps`: it calls `surface()` and drops the
-  pixel if its alpha is too low. The compiler removes the rest.
-- **Depth and motion pass**: masked objects use this shader; the others keep the current one. The colour pass only keeps pixels of
+- **`lattice_add_surfaces` compiles two more pixel shaders per surface**: `<Name>.surface.mask.ps` for the depth and motion pass,
+  `<Name>.surface.shadow.ps` for the shadow maps, which only know `uv`. They call `surface()` and drop the pixel if its alpha is
+  too low. The compiler removes the rest.
+- What only the alpha of a surface reads exists for its masked materials alone.
+- **Depth and motion pass**: masked objects use the first one; the others keep the current one. The colour pass only keeps pixels of
   the same depth, so it has nothing to test.
 - **Shadows**: masked objects are drawn after the others, with one indirect call per block **and per masked material**, since a
   call can only have one set of textures. In a shadow map, only `uv` is known: `worldPosition` and `normal` are 0. A mask that
-  depends on them would give a wrong shadow.
+  depends on them would give a wrong shadow. A change of a masked material draws the shadows of its objects again.
 - Shadow maps already draw both sides of every triangle.
 - **Mirrored objects** (a negative scale) are now drawn right: the `Renderer` swaps the hidden side. Models use it often, for a left
   wheel made from the right one.
