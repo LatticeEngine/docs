@@ -126,7 +126,8 @@ It goes from 32 to **48 bytes**, and the blocks of ADR-0024 keep the same number
 
 - The tool keeps the tangents of a glTF file, and computes the others with **MikkTSpace**, which Blender, Unreal and Unity use:
   a normal map is only right with the tangents it was made with.
-- A mesh without normals gets flat ones, one per triangle.
+- A mesh without normals gets flat ones, one per triangle. An FBX or OBJ file can say which edges are smooth (the `s` lines of an
+  OBJ): their normals are averaged.
 - **A null tangent is allowed**: `normalFromMap` then finds the direction from the neighbouring pixels, as today. Meshes made by the
   code keep working, and the shapes of `Shapes.h` get real tangents.
 
