@@ -1,7 +1,8 @@
 # ADR-0021 — A Renderer module: scene components, surface shaders and physically based lighting
 
 - **Date:** 2026-12-24
-- **Status:** Accepted
+- **Status:** Accepted (vertices, surfaces and materials of sections 2, 5 and 6 superseded in part by
+  [ADR-0026](0026-models-and-motifs.md))
 
 ## Context
 

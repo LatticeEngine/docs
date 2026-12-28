@@ -2,7 +2,8 @@
 
 - **Date:** 2026-12-24
 - **Status:** Accepted (formats of `readTexture`, section 5, extended by
-  [ADR-0021](0021-renderer-and-lighting.md))
+  [ADR-0021](0021-renderer-and-lighting.md); formats of sampled textures, sections 2 and 9, by
+  [ADR-0026](0026-models-and-motifs.md))
 
 ## Context
 

@@ -1,7 +1,8 @@
 # ADR-0024 — Virtual shadow maps, drawn by the GPU
 
 - **Date:** 2026-12-25
-- **Status:** Accepted
+- **Status:** Accepted (size of the blocks, section 2, and indirect draws, section 4, superseded in part by
+  [ADR-0026](0026-models-and-motifs.md))
 
 ## Context
 
