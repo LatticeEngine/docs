@@ -182,7 +182,7 @@ given by `assets()`.
 | `AssetManager::loadMotif(path)` | the motif, from `assets/` next to the executable; null if it fails, with the reason in the log |
 | `Motif` | its nodes, meshes and materials, and `instantiate` |
 
-- **The same path gives the same motif.** The manager only keeps a `std::weak_ptr`: it knows the motif, and does not keep it alive.
+- **The same path gives the same motif.** The manager keeps a reference too, and destroys the motif when that one is the last.
 - **Instances keep it alive**: each node with a mesh gets a small component, `MotifInstance`, that holds a `MotifRef`. When the last
   node and the last `MotifRef` are gone, the meshes, materials and textures are destroyed, at the end of the frame. A motif
   destroyed and loaded again in the same frame is therefore not read twice.
