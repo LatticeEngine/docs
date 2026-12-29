@@ -41,3 +41,4 @@ a short document explaining **the context**, **the decision** and **its conseque
 | [0025](0025-sky-and-reflections.md) | A computed sky, reflected by the objects, and screen reflections | Accepted |
 | [0026](0026-models-and-motifs.md) | 3D models: converted at build time into motifs, owned by an asset manager | Accepted |
 | [0027](0027-neutral-rhi-and-vulkan.md) | A neutral RHI, then a Vulkan backend | Accepted |
+| [0028](0028-packages-and-releases.md) | Package the sandbox and publish releases from tags | Accepted |
