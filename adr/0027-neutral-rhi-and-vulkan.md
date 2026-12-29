@@ -171,7 +171,8 @@ struct Input {
 | Compute queue | always there | a family without graphics; without one, the graphics queue |
 | `name` | `SetName` | `vkSetDebugUtilsObjectNameEXT` |
 
-- Descriptor sets come from pools that belong to a frame, and are emptied together when the GPU has finished it.
+- Descriptor sets come from pools that belong to a recording of a command list, and are emptied together when it is recorded again: the
+  GPU has then finished the frame it was in.
 - Resources are shared by both queue families (`CONCURRENT`): the RHI has no notion of an owner. It can cost some compression on
   render targets with some GPUs, to be measured before doing more.
 - **`present` also takes the next image**, so `currentBackBuffer` stays a simple getter. If the window has changed meanwhile, the
