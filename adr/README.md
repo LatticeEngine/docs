@@ -39,7 +39,7 @@ a short document explaining **the context**, **the decision** and **its conseque
 | [0023](0023-temporal-anti-aliasing.md) | Temporal anti-aliasing and upscaling, with a depth and motion pass | Accepted |
 | [0024](0024-virtual-shadow-maps.md) | Virtual shadow maps, drawn by the GPU | Accepted (sections 2 and 4 partly superseded by 0026) |
 | [0025](0025-sky-and-reflections.md) | A computed sky, reflected by the objects, and screen reflections | Accepted |
-| [0026](0026-models-and-motifs.md) | 3D models: converted at build time into motifs, owned by an asset manager | Accepted (section 8 partly superseded by 0029) |
+| [0026](0026-models-and-motifs.md) | 3D models: converted at build time into motifs, owned by an asset manager | Accepted (sections 2 and 8 partly superseded by 0029) |
 | [0027](0027-neutral-rhi-and-vulkan.md) | A neutral RHI, then a Vulkan backend | Accepted |
 | [0028](0028-packages-and-releases.md) | Package the sandbox and publish releases from tags | Accepted |
 | [0029](0029-editor.md) | An editor: described components, scene files, our own interface, the game in a DLL | Accepted |

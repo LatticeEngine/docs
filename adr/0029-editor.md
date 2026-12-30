@@ -85,16 +85,16 @@ A test checks every registered type: write each field, read it, compare.
 ### 4. Assets are designated by their path
 
 A handle only lives in one run. In a file, a reference is the path in the assets folder, and a name inside it for the files that hold
-several things: `Car.motif`, mesh `Wheel`. `AssetManager` gives the handle, and keeps the asset alive as long as a component uses it.
+several things: `Car.lmotif`, mesh `Wheel`. `AssetManager` gives the handle, and keeps the asset alive as long as a component uses it.
 
 - **A missing asset is not lost**: the component keeps its path, the object shows the checkerboard, and the log says which file.
-- Materials become files too, `.material`: a surface, its values and its images.
+- Materials become files too, `.lmaterial`: a surface, its values and its images.
 - Moving a file breaks what refers to it, unless it is done in the editor, which corrects the scenes. Unity avoids this with a second file
   next to each asset; we do not, for now.
 
 ### 5. Scene files
 
-A `.scene` is **binary**, little-endian, like our other files. It holds the nodes, parents before children, and for each component its
+A `.lscene` is **binary**, little-endian, like our other files. It holds the nodes, parents before children, and for each component its
 type name, then for each field **its name, its type, its size and its value**.
 
 - **It survives changes of the code.** An unknown field is ignored, a missing one keeps its default value.
@@ -252,7 +252,7 @@ Each step leaves something to see, and the engine working.
 | 2 | `MeshComponent`, checkerboard | the sandbox unchanged, and a checkered object |
 | 3 | `describe`, the registered types | the log lists the components and their fields |
 | 4 | `Lattice.dll`, and a `Game.dll` reloaded, as an experiment | the crate turns the other way without closing |
-| 5 | Assets by path, `.scene` and `.material` files, `lattice_scene_tool` | the sandbox opens its scene from a file |
+| 5 | Assets by path, `.lscene` and `.lmaterial` files, `lattice_scene_tool` | the sandbox opens its scene from a file |
 | 6 | Blending, rectangles | coloured, transparent rectangles over the scene |
 | 7 | Letters | the frame rate written in the image |
 | 8 | Widgets, layout, events | a button that switches the sun |
@@ -275,6 +275,7 @@ This ADR **supersedes in part**:
 - **ADR-0014, section 5**: the modules are also put in one DLL, for the editor.
 - **ADR-0021, section 2**: `MeshRenderer` becomes `MeshComponent`, and draws a checkerboard without a material.
 - **ADR-0026, section 8**: `AssetManager` also gives meshes and materials by path; no grey material.
+- **ADR-0026, sections 2 and 8**: a `.motif` file is now a `.lmotif`, as `.lscene` and `.lmaterial`. What it holds does not change.
 
 ## Alternatives considered
 
