@@ -89,7 +89,8 @@ several things: `Car.lmotif`, mesh `Wheel`. `AssetManager` gives the handle, and
 
 - **A missing asset is not lost**: the component keeps its path, and the log says which file. Without its material, the object shows the
   checkerboard; without its mesh, there is nothing to draw.
-- Materials become files too, `.lmaterial`: a surface, its values and its images.
+- Materials become files too, `.lmaterial`: a surface, its values and its images. An image is a file of the same folder, `Crate.png`, and
+  whether it holds colours or numbers. Without one of its images, a material is drawn with the default one, and the log says which is missing.
 - Moving a file breaks what refers to it, unless it is done in the editor, which corrects the scenes. Unity avoids this with a second file
   next to each asset; we do not, for now.
 
@@ -274,6 +275,7 @@ This ADR **supersedes in part**:
 
 - **ADR-0004**: two more sinks, which it announced; `ConsoleSink` is no longer the only one.
 - **ADR-0014, section 5**: the modules are also put in one DLL, for the editor.
+- **ADR-0020, section 6**: `createTexture`, from an image to a texture, goes from `Engine` to `Asset`, whose materials need it.
 - **ADR-0021, section 2**: `MeshRenderer` becomes `MeshComponent`, and draws a checkerboard without a material.
 - **ADR-0026, section 8**: `AssetManager` also gives meshes and materials by path; no grey material. `MotifInstance` goes away: each
   `MeshComponent` keeps its motif alive.
