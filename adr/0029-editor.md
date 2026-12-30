@@ -91,6 +91,7 @@ several things: `Car.lmotif`, mesh `Wheel`. `AssetManager` gives the handle, and
   checkerboard; without its mesh, there is nothing to draw.
 - Materials become files too, `.lmaterial`: a surface, its values and its images. An image is a file of the same folder, `Crate.png`, and
   whether it holds colours or numbers. Without one of its images, a material is drawn with the default one, and the log says which is missing.
+- A cube, a sphere and a plane need no file: `Shapes:Cube`. An object of a scene can be made of them alone, without a 3D editor.
 - Moving a file breaks what refers to it, unless it is done in the editor, which corrects the scenes. Unity avoids this with a second file
   next to each asset; we do not, for now.
 
