@@ -1,7 +1,7 @@
 # ADR-0014 — Split the engine into modules
 
 - **Date:** 2026-12-18
-- **Status:** Accepted
+- **Status:** Accepted (static libraries only, section 5, superseded in part by [ADR-0029](0029-editor.md))
 
 ## Context
 

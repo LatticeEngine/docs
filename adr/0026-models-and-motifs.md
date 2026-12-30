@@ -1,7 +1,7 @@
 # ADR-0026 — 3D models: converted at build time into motifs, owned by an asset manager
 
 - **Date:** 2026-12-28
-- **Status:** Accepted
+- **Status:** Accepted (the manager, section 8, superseded in part by [ADR-0029](0029-editor.md))
 
 ## Context
 

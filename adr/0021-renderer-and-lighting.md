@@ -2,7 +2,7 @@
 
 - **Date:** 2026-12-24
 - **Status:** Accepted (vertices, surfaces and materials of sections 2, 5 and 6 superseded in part by
-  [ADR-0026](0026-models-and-motifs.md))
+  [ADR-0026](0026-models-and-motifs.md); `MeshRenderer`, section 2, by [ADR-0029](0029-editor.md))
 
 ## Context
 
