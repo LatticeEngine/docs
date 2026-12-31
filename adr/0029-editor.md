@@ -134,7 +134,7 @@ since they are what makes a mesh visible: a component of a game must not start a
   changes. It is drawn after the scene, without tone mapping.
 - **Blending joins `PipelineDesc`** in the RHI, on both backends, with premultiplied alpha.
 - **Letters**: `stb_truetype` turns a glyph into an image the first time it is needed, kept in one texture. UTF-8, with accents and kerning.
-  A font with a free licence is chosen and shipped with it.
+  The font is Roboto Regular (Apache 2.0), in `fonts/` next to each program.
 - `Platform` gains the clipboard and the shapes of the cursor.
 - `UI` knows nothing of scenes nor of the editor. It is tested without a window: sizes, rectangles, events; then images on both backends.
 
