@@ -123,13 +123,15 @@ since they are what makes a mesh visible: a component of a game must not start a
 
 ### 7. The `UI` module
 
-- **A tree of widgets that stay in memory**, as Slate: `Text`, `Panel`, `Pinned`, `Button`, `TextField`, `Row`, `Column`, `Scroll`, `Splitter`, `Tree`, `Image`,
-  `LogView` (section 11).
+- **A tree of widgets that stay in memory**, as Slate: `Text`, `Panel`, `Pinned`, `Button`, `TextField`, `Row`, `Column`, `ScrollBar`, `Splitter`, `Tree`,
+  `LogView` (section 11). Any of them can draw an image, as the viewport does.
   A widget measures itself, is given a rectangle, draws, and receives events.
 - **Layout in two passes**: each widget says the size it wants, from the children up; then each parent gives rectangles, from the top
   down. Sizes are in units that follow the DPI of the screen.
 - **Events** go to the widget under the mouse, then to its parents until one takes it. A widget can capture the mouse (a slider being
-  dragged) and one has the keyboard.
+  dragged) and one has the keyboard: the last one that was clicked, if it wants it. `Escape` gives it back to the game.
+- **A shortcut is a letter, not a place**: `Ctrl+A` is the key that prints A, which is not at the same place on QWERTY and on AZERTY. The keys that
+  move something stay places (ADR-0013).
 - **Drawn in few calls**: rectangles and letters go into one list of triangles per frame, cut only when the image or the clipping
   changes. It is drawn after the scene, without tone mapping.
 - **Blending joins `PipelineDesc`** in the RHI, on both backends, with premultiplied alpha.
@@ -155,6 +157,8 @@ Not at first: right-to-left scripts, Asian input methods, animations, themes, an
 - **The panels have a fixed place and borders that can be dragged.** Docking comes later, in the same tree of widgets.
 - **The scene is drawn into a texture**, that the viewport shows as an image. `Renderer::render` accepts a given camera, so that the one of the editor
   is not in the scene. In Play, the camera of the scene is used.
+- **Outside Play, the scene does not run**: `Application::setSceneRunning(false)`. It is drawn and can be changed, but no component receives `update`.
+- **Until a project says where its files are** (section 10), `lattice_editor.exe` is next to the sandbox, and uses its shaders and its assets.
 - **Every change is a command that can be undone**, from the first field that can be edited. A command holds identifiers and bytes,
   never pointers. Dragging a slider makes one command, not one per frame.
 - **Clicking an object**: a ray through the tree of boxes, then through the triangles of the ones it meets. For this, the `Renderer` keeps the positions
@@ -236,7 +240,9 @@ scene is open. It has:
 - one line per message, in the colour of its level, with its time and its category;
 - filters by level, by category and by text;
 - a scroll that follows the last message, until the user goes up;
-- a copy of the selected lines.
+- a copy of the selected lines, as they are in the file.
+
+A message of several lines takes as many. A line that is too long is cut on the right: the copy has all of it.
 
 It only measures and draws the lines that are seen: 10,000 messages cost no more than 30.
 
