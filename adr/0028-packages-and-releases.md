@@ -21,7 +21,7 @@ Visual Studio may not have.
 - It holds `lattice_app.exe`, `shaders/`, `assets/`, a `README.txt` for players, the licenses of what is inside, and **the DLLs of the C++
   runtime**, next to the program: nothing to install.
 - It is always made in Release. The same command works on the development machine:
-  `cpack --config build/CPackConfig.cmake -C Release -B build/package`.
+  `cpack --config build/cmake/CPackConfig.cmake -C Release -B build/package`.
 
 ### 2. The package is tested
 
