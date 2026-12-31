@@ -123,7 +123,7 @@ since they are what makes a mesh visible: a component of a game must not start a
 
 ### 7. The `UI` module
 
-- **A tree of widgets that stay in memory**, as Slate: `Text`, `Button`, `TextField`, `Row`, `Column`, `Scroll`, `Splitter`, `Tree`, `Image`,
+- **A tree of widgets that stay in memory**, as Slate: `Text`, `Panel`, `Pinned`, `Button`, `TextField`, `Row`, `Column`, `Scroll`, `Splitter`, `Tree`, `Image`,
   `LogView` (section 11).
   A widget measures itself, is given a rectangle, draws, and receives events.
 - **Layout in two passes**: each widget says the size it wants, from the children up; then each parent gives rectangles, from the top
