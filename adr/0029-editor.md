@@ -138,6 +138,7 @@ since they are what makes a mesh visible: a component of a game must not start a
 - **Letters**: `stb_truetype` turns a glyph into an image the first time it is needed, kept in one texture. UTF-8, with accents and kerning.
   The font is Roboto Regular (Apache 2.0), in `fonts/` next to each program.
 - `Platform` gains the clipboard and the shapes of the cursor.
+- The widgets that the editor needs are in it too, for games to use: `CheckBox`, `NumberField`, `ScrollArea`, `Tree`, `Menu`, `Dialog`.
 - `UI` knows nothing of scenes nor of the editor. It is tested without a window: sizes, rectangles, events; then images on both backends.
 
 Not at first: right-to-left scripts, Asian input methods, animations, themes, an editor of interfaces.
@@ -149,20 +150,27 @@ Not at first: right-to-left scripts, Asian input methods, animations, themes, an
 | Hierarchy | the tree of nodes: create, rename, delete, move under another |
 | Viewport | the scene, a camera of the editor, handles to move, turn and scale |
 | Inspector | the components of the node, and their fields, made from `describe`: no code per component |
-| Files | the assets folder; dragging a model into the viewport adds it |
+| Files | the assets folder; dragging a model into the viewport adds it, dragging a material onto an object gives it to it |
 | Materials | the values and images of a material, with a preview |
 | Console | the log: a `LogView` (section 11) |
 | Performance | time per frame, objects, draws, shadow pages |
 
-- **The panels have a fixed place and borders that can be dragged.** Docking comes later, in the same tree of widgets.
+- **The panels have a fixed place and borders that can be dragged.** Console, Files and Performance share one place with tabs, and so do the Inspector
+  and the Material. Docking comes later, in the same tree of widgets.
 - **The scene is drawn into a texture**, that the viewport shows as an image. `Renderer::render` accepts a given camera, so that the one of the editor
   is not in the scene. In Play, the camera of the scene is used.
 - **Outside Play, the scene does not run**: `Application::setSceneRunning(false)`. It is drawn and can be changed, but no component receives `update`.
-- **Until a project says where its files are** (section 10), `lattice_editor.exe` is next to the sandbox, and uses its shaders and its assets.
+- **`lattice_editor.exe` is next to the program of the game**, whose shaders and assets it reads. The scenes and the materials are written in the folder of the
+  project (section 10), and the next compilation copies them.
+- **The scene is only replaced between two frames**, in `Application::onUpdate`: a widget that asks for it would otherwise be destroyed while it handles its event.
 - **Every change is a command that can be undone**, from the first field that can be edited. A command holds identifiers and bytes,
   never pointers. Dragging a slider makes one command, not one per frame.
+- **A change of a material is written at once**, and is undone with the others. The scene is not modified by it.
+- **The preview of a material has its own `Renderer`**, made the first time it is seen, with small shadows: the lights of the scene do not reach it.
 - **Clicking an object**: a ray through the tree of boxes, then through the triangles of the ones it meets. For this, the `Renderer` keeps the positions
-  on the CPU when asked, which only the editor does.
+  on the CPU when asked (`ApplicationDesc::keepsTriangles`), which only the editor does.
+- **Play** (F5) keeps the scene in memory, as the bytes of a file, and lets it run, seen by its own camera; the mouse over the viewport and the keys are for the game.
+  Stop makes it again from these bytes. What was changed in the meantime is forgotten.
 
 ### 9. The game is a DLL in the editor, one program for players
 
@@ -196,20 +204,25 @@ lost.
 - it is loaded by its full path, and Windows only looks for what it needs in its folder and in the system's;
 - **the editor asks before loading the code of a project it has never opened.** The answer is kept with the settings of the user, never in
   the project, which could otherwise answer for itself;
-- it must come from the same build of the engine, or it is refused with a message;
+- it must come from the same build of the engine, or it is refused with a message. The game is declared with `LATTICE_GAME`, which also gives a number made from the
+  compiler, from Debug or Release, and from the size of the classes that both share. Two fields of the same size that change places are not seen;
 - a published game loads no DLL of ours.
 
-A game that crashes in Play takes the editor with it. The scene is therefore saved in a recovery file before each Play and each reload.
+A game that crashes in Play takes the editor with it. The scene is therefore saved in a recovery file before each Play and each reload, in the folder of the user.
+It is removed when all went well; if it is still there at the next start, the editor proposes it.
 
 ### 10. Building a game
 
 Play shows the scene to the one who makes it. Players need a program: **the editor has a "Build game" command.**
 
-- **`lattice_add_game(<Name> SOURCES … ASSETS … SCENES …)`** in CMake declares both forms at once: `Game.dll` for the editor, and `Game.exe` with its package
-  for players. It generalizes what ADR-0028 does for the sandbox.
+- **`lattice_add_game(<target> PROJECT … SOURCES … ASSETS … MODELS … SURFACES …)`** in CMake declares both forms at once: `<target>_game.dll` for the editor, and `<target>`
+  with its package, `<target>_package`, for players. It generalizes what ADR-0028 does for the sandbox.
 - **"Build game" runs CMake and CPack**, in Release, and shows their output in the Console. Everything it does can be done without the editor, so the CI can do it too.
-- `Game.exe` opens the first scene, written in the project file `<Name>.lattice`, and only holds the assets its scenes use.
-- **The package is started once before it is given**, by the script of ADR-0028.
+- `Game.exe` opens the first scene, written in the project file `<Name>.lattice`: a text file with the name of the game, its CMake target, the folder of its assets and
+  its first scene.
+- **The package only holds the assets that its scenes use**: `lattice_scene_tool --assets` finds them from every text of their components. A file that only the
+  code of the game names is not found: one of the scenes must name it.
+- **The package is started once before it is given**: `Game.exe -check` draws 60 frames, and fails if the log has an error.
 
 It needs Visual Studio and CMake on the machine, as Unreal does for a game in C++. Icon, installer and signature come later.
 

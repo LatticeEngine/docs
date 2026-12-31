@@ -96,9 +96,10 @@ engine/src/
 
 ### 4. Tests and the sandbox
 
-- **One test executable**, `lattice_tests`, linking every module. Its folders follow the modules
-  (`tests/Core/`, `tests/Geometry/`, `tests/Scene/`...). One executable per module would be
-  cleaner but slower to build and to run, for no benefit yet.
+- ~~**One test executable**, `lattice_tests`, linking every module.~~ **Since December 2026, one test executable per
+  folder**: `tests/Math/` gives `lattice_math_tests`, `tests/UI/` gives `lattice_ui_tests`... With 3,000 tests in one
+  program, it was hard to see what broke, a crash hid the results of all the others, and any change linked everything again.
+  `lattice_tests` is now the target that builds them all, and `tests/RunTests.ps1` shows one line per section.
 - The sandbox, `lattice_app`, links only what it uses.
 
 ### 5. Static libraries

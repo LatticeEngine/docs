@@ -20,7 +20,7 @@ but the code must not lock itself into MSVC.
   - `lattice_core` (alias `Lattice::Core`): the engine, as a static library.
     Its include directories are `PUBLIC`: every target that links to it inherits them.
   - `lattice_app`: a "sandbox" application that uses the library.
-  - `lattice_tests`: unit tests (see [ADR-0003](0003-unit-tests-with-googletest.md)).
+  - `lattice_tests`: all the unit tests (see [ADR-0003](0003-unit-tests-with-googletest.md)).
 - **Warnings:** an interface target, `lattice_warnings`, applied to every Lattice
   target: `/W4 /permissive- /utf-8` with MSVC, `-Wall -Wextra -Wpedantic
   -Wshadow -Wconversion` elsewhere. The `LATTICE_WARNINGS_AS_ERRORS` option turns

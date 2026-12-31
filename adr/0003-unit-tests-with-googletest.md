@@ -14,7 +14,7 @@ refactoring. We need a C++ test framework integrated with CMake and CTest.
   (no manual installation).
 - `gtest_force_shared_crt` is enabled so that MSVC links the same C runtime as the engine;
   gmock is not built.
-- The `lattice_tests` executable links to `GTest::gtest_main` (no `main` to write),
+- The test executables, one per folder since [ADR-0014](0014-engine-modules.md) was changed, link to `GTest::gtest_main` (no `main` to write),
   and `gtest_discover_tests` registers each test individually with CTest.
 - The `tests/` tree mirrors `src/`: the logging module's tests live in `tests/Logging/`.
 - Tests are enabled by default (`LATTICE_BUILD_TESTS=ON`).
